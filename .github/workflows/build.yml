@@ -1,7 +1,7 @@
-name: Build APK
+name: APK
 on: [push]
 jobs:
-build:
+b:
 runs-on: ubuntu-latest
 steps:
 - uses: actions/checkout@v4
@@ -12,5 +12,5 @@ java-version: 17
 - run: python3 make_app.py
 - uses: actions/upload-artifact@v4
 with:
-name: Ambitious-Learning-Protected-App
+name: Ambitious-Learning-App
 path: app/build/outputs/apk/debug/app-debug.apk
