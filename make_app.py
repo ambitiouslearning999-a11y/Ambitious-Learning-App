@@ -1,16 +1,13 @@
 import os, shutil, subprocess, urllib.request, zipfile
-if os.path.exists("Ambitious-Learning-Protected.apk"):
-os.sys.exit(0)
+if os.path.exists("Ambitious-Learning-Protected.apk"): os.sys.exit(0)
 sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
 os.makedirs(os.path.join(sdk, "licenses"), exist_ok=True)
 open(os.path.join(sdk, "licenses", "android-sdk-license"), "w").write("\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n")
 open(os.path.join(sdk, "licenses", "android-sdk-preview-license"), "w").write("\n84831b9409646a918e30573bab4c9c91346d8abd\n")
 sdkman = os.path.join(sdk, "cmdline-tools", "latest", "bin", "sdkmanager")
-if os.path.exists(sdkman):
-subprocess.run([sdkman, "platforms;android-34", "build-tools;34.0.0"], input=b"y\ny\ny\ny\ny\n", check=False)
+if os.path.exists(sdkman): subprocess.run([sdkman, "platforms;android-34", "build-tools;34.0.0"], input=b"y\ny\ny\ny\ny\n", check=False)
 urllib.request.urlretrieve("https://services.gradle.org/distributions/gradle-8.5-bin.zip", "gradle.zip")
-with zipfile.ZipFile("gradle.zip", "r") as z:
-z.extractall(".")
+with zipfile.ZipFile("gradle.zip", "r") as z: z.extractall(".")
 gradle_bin = os.path.abspath("gradle-8.5/bin/gradle")
 os.chmod(gradle_bin, 0o755)
 os.makedirs("app/src/main/java/com/ambitious/learning", exist_ok=True)
