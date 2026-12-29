@@ -1,7 +1,6 @@
 name: APK
 on: [push]
-permissions:
-contents: write
+permissions: { contents: write }
 jobs:
 b:
 runs-on: ubuntu-latest
