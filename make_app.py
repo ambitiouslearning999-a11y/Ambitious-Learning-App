@@ -1,38 +1,10 @@
 import os, subprocess
 os.makedirs("app/src/main/java/com/ambitious/learning", exist_ok=True)
 open("settings.gradle", "w").write('rootProject.name = "AmbitiousLearning"\ninclude ":app"\n')
-open("build.gradle", "w").write('''buildscript {
-repositories { google(); mavenCentral() }
-dependencies { classpath "com.android.tools.build:gradle:8.2.2" }
-}
-allprojects { repositories { google(); mavenCentral() } }
-''')
-open("app/build.gradle", "w").write('''apply plugin: "com.android.application"
-android {
-namespace "com.ambitious.learning"
-compileSdk 34
-defaultConfig {
-applicationId "com.ambitious.learning"
-minSdk 23
-targetSdk 34
-versionCode 1
-versionName "1.0"
-}
-}
-''')
+open("build.gradle", "w").write('buildscript {\n  repositories { google(); mavenCentral() }\n  dependencies { classpath "com.android.tools.build:gradle:8.2.2" }\n}\nallprojects { repositories { google(); mavenCentral() } }\n')
+open("app/build.gradle", "w").write('apply plugin: "com.android.application"\nandroid {\n  namespace "com.ambitious.learning"\n  compileSdk 34\n  defaultConfig {\n    applicationId "com.ambitious.learning"\n    minSdk 23\n    targetSdk 34\n    versionCode 1\n    versionName "1.0"\n  }\n}\n')
 lt, gt = chr(60), chr(62)
-manifest = f'''{lt}?xml version="1.0" encoding="utf-8"?{gt}
-{lt}manifest xmlns:android="http://schemas.android.com/apk/res/android"{gt}
-{lt}uses-permission android:name="android.permission.INTERNET"/{gt}
-{lt}application android:label="Ambitious Learning" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar"{gt}
-{lt}activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize"{gt}
-{lt}intent-filter{gt}
-{lt}action android:name="android.intent.action.MAIN"/{gt}
-{lt}category android:name="android.intent.category.LAUNCHER"/{gt}
-{lt}/intent-filter{gt}
-{lt}/activity{gt}
-{lt}/application{gt}
-{lt}/manifest{gt}'''
+manifest = f'{lt}?xml version="1.0" encoding="utf-8"?{gt}\n{lt}manifest xmlns:android="http://schemas.android.com/apk/res/android"{gt}\n  {lt}uses-permission android:name="android.permission.INTERNET"/{gt}\n  {lt}application android:label="Ambitious Learning" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar"{gt}\n    {lt}activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize"{gt}\n      {lt}intent-filter{gt}\n        {lt}action android:name="android.intent.action.MAIN"/{gt}\n        {lt}category android:name="android.intent.category.LAUNCHER"/{gt}\n      {lt}/intent-filter{gt}\n    {lt}/activity{gt}\n  {lt}/application{gt}\n{lt}/manifest{gt}'
 open("app/src/main/AndroidManifest.xml", "w").write(manifest)
 java_code = '''package com.ambitious.learning;
 import android.app.Activity;
