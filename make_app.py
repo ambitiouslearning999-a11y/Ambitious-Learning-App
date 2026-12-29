@@ -1,10 +1,8 @@
 import os, subprocess, urllib.request, zipfile
 sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
 os.makedirs(os.path.join(sdk, "licenses"), exist_ok=True)
-with open(os.path.join(sdk, "licenses", "android-sdk-license"), "w") as f:
-f.write("\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n")
-with open(os.path.join(sdk, "licenses", "android-sdk-preview-license"), "w") as f:
-f.write("\n84831b9409646a918e30573bab4c9c91346d8abd\n")
+open(os.path.join(sdk, "licenses", "android-sdk-license"), "w").write("\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n")
+open(os.path.join(sdk, "licenses", "android-sdk-preview-license"), "w").write("\n84831b9409646a918e30573bab4c9c91346d8abd\n")
 sdkman = os.path.join(sdk, "cmdline-tools", "latest", "bin", "sdkmanager")
 if os.path.exists(sdkman):
 subprocess.run([sdkman, "platforms;android-34", "build-tools;34.0.0"], input=b"y\ny\ny\ny\ny\n", check=False)
@@ -14,16 +12,11 @@ z.extractall(".")
 gradle_bin = os.path.abspath("gradle-8.5/bin/gradle")
 os.chmod(gradle_bin, 0o755)
 os.makedirs("app/src/main/java/com/ambitious/learning", exist_ok=True)
-with open("local.properties", "w") as f:
-f.write("sdk.dir=" + sdk + "\n")
-with open("gradle.properties", "w") as f:
-f.write("android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2048m\n")
-with open("settings.gradle", "w") as f:
-f.write('rootProject.name = "AmbitiousLearning"\ninclude ":app"\n')
-with open("build.gradle", "w") as f:
-f.write('buildscript {\n  repositories { google(); mavenCentral() }\n  dependencies { classpath "com.android.tools.build:gradle:8.2.2" }\n}\nallprojects { repositories { google(); mavenCentral() } }\n')
-with open("app/build.gradle", "w") as f:
-f.write('apply plugin: "com.android.application"\nandroid {\n  namespace "com.ambitious.learning"\n  compileSdk 34\n  defaultConfig {\n    applicationId "com.ambitious.learning"\n    minSdk 23\n    targetSdk 34\n    versionCode 1\n    versionName "1.0"\n  }\n}\n')
+open("local.properties", "w").write("sdk.dir=" + sdk + "\n")
+open("gradle.properties", "w").write("android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2048m\n")
+open("settings.gradle", "w").write('rootProject.name = "AmbitiousLearning"\ninclude ":app"\n')
+open("build.gradle", "w").write('buildscript {\n  repositories { google(); mavenCentral() }\n  dependencies { classpath "com.android.tools.build:gradle:8.2.2" }\n}\nallprojects { repositories { google(); mavenCentral() } }\n')
+open("app/build.gradle", "w").write('apply plugin: "com.android.application"\nandroid {\n  namespace "com.ambitious.learning"\n  compileSdk 34\n  defaultConfig {\n    applicationId "com.ambitious.learning"\n    minSdk 23\n    targetSdk 34\n    versionCode 1\n    versionName "1.0"\n  }\n}\n')
 lt, gt = chr(60), chr(62)
 manifest = "\n".join([
 lt + '?xml version="1.0" encoding="utf-8"?' + gt,
@@ -39,40 +32,34 @@ lt + 'manifest xmlns:android="http://schemas.android.com/apk/res/android"' + gt,
 '  ' + lt + '/application' + gt,
 lt + '/manifest' + gt
 ])
-with open("app/src/main/AndroidManifest.xml", "w") as f:
-f.write(manifest)
-java_code = '''package com.ambitious.learning;
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.WindowManager;
-import android.webkit.CookieManager;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-public class MainActivity extends Activity {
-private WebView w;
-@Override
-protected void onCreate(Bundle b) {
-super.onCreate(b);
-getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-w = new WebView(this);
-setContentView(w);
-WebSettings s = w.getSettings();
-s.setJavaScriptEnabled(true);
-s.setDomStorageEnabled(true);
-s.setBuiltInZoomControls(true);
-s.setDisplayZoomControls(false);
-CookieManager.getInstance().setAcceptCookie(true);
-CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
-w.setWebViewClient(new WebViewClient());
-w.loadUrl("https://ambitious-learning.vercel.app");
-}
-@Override
-public void onBackPressed() {
-if (w.canGoBack()) w.goBack();
-else super.onBackPressed();
-}
-}'''
-with open("app/src/main/java/com/ambitious/learning/MainActivity.java", "w") as f:
-f.write(java_code)
+open("app/src/main/AndroidManifest.xml", "w").write(manifest)
+java_lines = [
+"package com.ambitious.learning;",
+"import android.app.Activity;",
+"import android.os.Bundle;",
+"import android.view.WindowManager;",
+"import android.webkit.CookieManager;",
+"import android.webkit.WebSettings;",
+"import android.webkit.WebView;",
+"import android.webkit.WebViewClient;",
+"public class MainActivity extends Activity {",
+"  private WebView w;",
+"  @Override protected void onCreate(Bundle b) {",
+"    super.onCreate(b);",
+"    getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);",
+"    w = new WebView(this); setContentView(w);",
+"    WebSettings s = w.getSettings();",
+"    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);",
+"    s.setBuiltInZoomControls(true); s.setDisplayZoomControls(false);",
+"    CookieManager.getInstance().setAcceptCookie(true);",
+"    CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);",
+"    w.setWebViewClient(new WebViewClient());",
+'    w.loadUrl("https://ambitious-learning.vercel.app");',
+"  }",
+"  @Override public void onBackPressed() {",
+"    if (w.canGoBack()) w.goBack(); else super.onBackPressed();",
+"  }",
+"}"
+]
+open("app/src/main/java/com/ambitious/learning/MainActivity.java", "w").write("\n".join(java_lines))
 subprocess.run([gradle_bin, "assembleDebug", "--stacktrace"], check=True)
