@@ -1,4 +1,6 @@
-import os, subprocess, urllib.request, zipfile
+import os, shutil, subprocess, urllib.request, zipfile
+if os.path.exists("Ambitious-Learning-Protected.apk"):
+os.sys.exit(0)
 sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
 os.makedirs(os.path.join(sdk, "licenses"), exist_ok=True)
 open(os.path.join(sdk, "licenses", "android-sdk-license"), "w").write("\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n")
@@ -62,4 +64,10 @@ java_lines = [
 "}"
 ]
 open("app/src/main/java/com/ambitious/learning/MainActivity.java", "w").write("\n".join(java_lines))
-subprocess.run([gradle_bin, "assembleDebug", "--stacktrace"], check=True)
+subprocess.run([gradle_bin, "assembleDebug"], check=True)
+shutil.copy("app/build/outputs/apk/debug/app-debug.apk", "Ambitious-Learning-Protected.apk")
+subprocess.run(["git", "config", "user.name", "bot"], check=True)
+subprocess.run(["git", "config", "user.email", "bot@github.com"], check=True)
+subprocess.run(["git", "add", "Ambitious-Learning-Protected.apk"], check=True)
+subprocess.run(["git", "commit", "-m", "Add Protected APK"], check=True)
+subprocess.run(["git", "push"], check=True)
