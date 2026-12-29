@@ -1,4 +1,12 @@
-import os, subprocess
+import os, subprocess, urllib.request, zipfile
+sdk = os.environ.get("ANDROID_HOME", "/usr/local/lib/android/sdk")
+os.makedirs(os.path.join(sdk, "licenses"), exist_ok=True)
+open(os.path.join(sdk, "licenses", "android-sdk-license"), "w").write("\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n")
+urllib.request.urlretrieve("https://services.gradle.org/distributions/gradle-8.5-bin.zip", "gradle.zip")
+with zipfile.ZipFile("gradle.zip", "r") as z:
+z.extractall(".")
+gradle_bin = os.path.abspath("gradle-8.5/bin/gradle")
+os.chmod(gradle_bin, 0o755)
 os.makedirs("app/src/main/java/com/ambitious/learning", exist_ok=True)
 open("settings.gradle", "w").write('rootProject.name = "AmbitiousLearning"\ninclude ":app"\n')
 open("build.gradle", "w").write('buildscript {\n  repositories { google(); mavenCentral() }\n  dependencies { classpath "com.android.tools.build:gradle:8.2.2" }\n}\nallprojects { repositories { google(); mavenCentral() } }\n')
@@ -39,4 +47,4 @@ else super.onBackPressed();
 }
 }'''
 open("app/src/main/java/com/ambitious/learning/MainActivity.java", "w").write(java_code)
-subprocess.run(["gradle", "assembleDebug"], check=True)
+subprocess.run([gradle_bin, "assembleDebug"], check=True)
