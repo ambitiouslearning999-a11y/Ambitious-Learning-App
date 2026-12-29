@@ -7,42 +7,88 @@ steps:
 - uses: actions/checkout@v4
 - uses: actions/setup-java@v4
 with:
-distribution: 'temurin'
-java-version: '17'
+distribution: temurin
+java-version: 17
 - uses: android-actions/setup-android@v3
-- name: Setup & Build
+- name: Generate and Build APK
 run: |
 mkdir -p app/src/main/java/com/ambitious/learning
-python3 -c '
-open("settings.gradle","w").write("rootProject.name="Ambitious"\ninclude ":app"\n")
-open("build.gradle","w").write("buildscript{repositories{google();mavenCentral()}dependencies{classpath "com.android.tools.build:gradle:8.2.2"}}\nallprojects{repositories{google();mavenCentral()}}\n")
-open("app/build.gradle","w").write("apply plugin: "com.android.application"\nandroid{namespace "com.ambitious.learning";compileSdk 34;defaultConfig{applicationId "com.ambitious.learning";minSdk 23;targetSdk 34;versionCode 1;versionName "1.0"}}\ndependencies{implementation \"androidx.appcompat:appcompat:1.6.1\"}\n")
-open("app/src/main/AndroidManifest.xml","w").write(chr(60)+"manifest xmlns:android="http://schemas.android.com/apk/res/android""+chr(62)+chr(60)+"uses-permission android:name="android.permission.INTERNET"/"+chr(62)+chr(60)+"application android:label="Ambitious Learning" android:theme="@style/Theme.AppCompat.Light.NoActionBar""+chr(62)+chr(60)+"activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize""+chr(62)+chr(60)+"intent-filter"+chr(62)+chr(60)+"action android:name="android.intent.action.MAIN"/"+chr(62)+chr(60)+"category android:name="android.intent.category.LAUNCHER"/"+chr(62)+chr(60)+"/intent-filter"+chr(62)+chr(60)+"/activity"+chr(62)+chr(60)+"/application"+chr(62)+chr(60)+"/manifest"+chr(62))
-'
+cat << 'EOF' > settings.gradle
+rootProject.name = "AmbitiousLearning"
+include ':app'
+EOF
+cat << 'EOF' > build.gradle
+buildscript {
+repositories {
+google()
+mavenCentral()
+}
+dependencies {
+classpath 'com.android.tools.build:gradle:8.2.2'
+}
+}
+allprojects {
+repositories {
+google()
+mavenCentral()
+}
+}
+EOF
+cat << 'EOF' > app/build.gradle
+apply plugin: 'com.android.application'
+android {
+namespace 'com.ambitious.learning'
+compileSdk 34
+defaultConfig {
+applicationId "com.ambitious.learning"
+minSdk 23
+targetSdk 34
+versionCode 1
+versionName "1.0"
+}
+}
+dependencies {
+implementation 'androidx.appcompat:appcompat:1.6.1'
+}
+EOF
+cat << 'EOF' > app/src/main/AndroidManifest.xml
+EOF
 cat << 'EOF' > app/src/main/java/com/ambitious/learning/MainActivity.java
 package com.ambitious.learning;
 import android.os.Bundle;
 import android.view.WindowManager;
-import android.webkit.*;
+import android.webkit.CookieManager;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import androidx.appcompat.app.AppCompatActivity;
 public class MainActivity extends AppCompatActivity {
 private WebView w;
-@Override protected void onCreate(Bundle b) {
+@Override
+protected void onCreate(Bundle b) {
 super.onCreate(b);
 getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-w = new WebView(this); setContentView(w);
+w = new WebView(this);
+setContentView(w);
 WebSettings s = w.getSettings();
-s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setBuiltInZoomControls(true); s.setDisplayZoomControls(false);
+s.setJavaScriptEnabled(true);
+s.setDomStorageEnabled(true);
+s.setBuiltInZoomControls(true);
+s.setDisplayZoomControls(false);
 CookieManager.getInstance().setAcceptCookie(true);
 CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
 w.setWebViewClient(new WebViewClient());
 w.loadUrl("https://ambitious-learning.vercel.app");
 }
-@Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else super.onBackPressed(); }
+@Override
+public void onBackPressed() {
+if (w.canGoBack()) w.goBack();
+else super.onBackPressed();
+}
 }
 EOF
-gradle wrapper --gradle-version 8.5 && ./gradlew assembleDebug
-- uses: actions/upload-artifact@v4
+gradle wrapper --gradle-version 8.5
+./gradlew assembleDebug• uses: actions/upload-artifact@v4
 with:
 name: Ambitious-Learning-Protected-App
 path: app/build/outputs/apk/debug/app-debug.apk
