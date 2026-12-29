@@ -5,10 +5,6 @@ b:
 runs-on: ubuntu-latest
 steps:
 - uses: actions/checkout@v4
-- uses: actions/setup-java@v4
-with:
-distribution: temurin
-java-version: 17
 - run: python3 make_app.py
 - uses: actions/upload-artifact@v4
 with:
