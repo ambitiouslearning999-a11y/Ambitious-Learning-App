@@ -8,10 +8,3 @@ runs-on: ubuntu-latest
 steps:
 - uses: actions/checkout@v4
 - run: python3 make_app.py
-- run: |
-    cp app/build/outputs/apk/debug/app-debug.apk Ambitious-Learning-Protected.apk
-    git config user.name "bot"
-    git config user.email "bot@github.com"
-    git add Ambitious-Learning-Protected.apk
-    git commit -m "Add Protected APK"
-    git push
