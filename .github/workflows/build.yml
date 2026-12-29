@@ -1,9 +1,1 @@
-name: APK
-on: [push]
-permissions: { contents: write }
-jobs:
-b:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- run: python3 make_app.py
+{"name":"APK","on":["push"],"permissions":{"contents":"write"},"jobs":{"b":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"python3 make_app.py"}]}}}
