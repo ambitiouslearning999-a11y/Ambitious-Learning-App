@@ -1,5 +1,5 @@
 import glob, os, shutil, subprocess, urllib.request, zipfile
-j17 = (os.environ.get("JAVA_HOME_17_X64") or (glob.glob("/usr/lib/jvm/17") + [""]))
+j17 = next(iter(glob.glob("/usr/lib/jvm/17")), os.environ.get("JAVA_HOME_17_X64", ""))
 os.environ["JAVA_HOME"] = j17 or os.environ.get("JAVA_HOME", "")
 os.environ["PATH"] = (os.path.join(j17, "bin") + ":" if j17 else "") + os.environ.get("PATH", "")
 sdk = os.environ.get("ANDROID_HOME") or "/usr/local/lib/android/sdk"
@@ -13,21 +13,17 @@ gradle_bin = os.path.abspath("gradle-8.5/bin/gradle")
 os.chmod(gradle_bin, 0o755)
 os.makedirs("app/src/main/java/com/ambitious/learning", exist_ok=True)
 os.makedirs("app/src/main/res/drawable-nodpi", exist_ok=True)
-subprocess.run(["python3", "-m", "pip", "install", "-q", "pillow"], check=False)
-from PIL import Image
-lf = glob.glob("logo.")
-if lf: Image.open(lf).convert("RGBA").save("app/src/main/res/drawable-nodpi/app_logo.png", "PNG", compress_level=0)
-sf = glob.glob("splash.")
-if sf: Image.open(sf).convert("RGBA").save("app/src/main/res/drawable-nodpi/app_splash.png", "PNG", compress_level=0)
+shutil.copy("logo.jpeg", "app/src/main/res/drawable-nodpi/app_logo.jpeg")
+shutil.copy("splash.jpeg", "app/src/main/res/drawable-nodpi/app_splash.jpeg")
 open("local.properties", "w").write("sdk.dir=" + sdk + "\n")
 open("gradle.properties", "w").write("android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2048m\n")
 open("settings.gradle", "w").write('rootProject.name="AmbitiousLearning"\ninclude ":app"\n')
 open("build.gradle", "w").write('buildscript{repositories{google();mavenCentral()}dependencies{classpath "com.android.tools.build:gradle:8.2.2"}}\nallprojects{repositories{google();mavenCentral()}}\n')
-open("app/build.gradle", "w").write('apply plugin:"com.android.application"\nandroid{namespace "com.ambitious.learning"\ncompileSdk 34\ndefaultConfig{applicationId "com.ambitious.learning"\nminSdk 23\ntargetSdk 34\nversionCode 6\nversionName "6.0"}\naaptOptions{cruncherEnabled=false}}\n')
+open("app/build.gradle", "w").write('apply plugin:"com.android.application"\nandroid{\nnamespace "com.ambitious.learning"\ncompileSdk 34\ndefaultConfig{applicationId "com.ambitious.learning"\nminSdk 23\ntargetSdk 34\nversionCode 7\nversionName "7.0"}\naaptOptions{cruncherEnabled=false}\n}\n')
 lt, gt = chr(60), chr(62)
 open("app/src/main/AndroidManifest.xml", "w").write(f'{lt}?xml version="1.0" encoding="utf-8"?{gt}{lt}manifest xmlns:android="http://schemas.android.com/apk/res/android"{gt}{lt}uses-permission android:name="android.permission.INTERNET"/{gt}{lt}uses-permission android:name="android.permission.USE_BIOMETRIC"/{gt}{lt}application android:label="Ambitious Learning" android:icon="@drawable/app_logo" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar"{gt}{lt}activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize"{gt}{lt}intent-filter{gt}{lt}action android:name="android.intent.action.MAIN"/{gt}{lt}category android:name="android.intent.category.LAUNCHER"/{gt}{lt}/intent-filter{gt}{lt}/activity{gt}{lt}/application{gt}{lt}/manifest{gt}')
 java = '''package com.ambitious.learning;
-import android.app.;import android.content.;import android.content.res.;import android.graphics.;import android.os.;import android.text.;import android.view.;import android.webkit.;import android.widget.*;
+import android.app.;import android.content.;import android.content.res.;import android.graphics.;import android.os.;import android.view.;import android.webkit.;import android.widget.;
 public class MainActivity extends Activity {
 WebView w; boolean ok=false;
 protected void onCreate(Bundle b) {
@@ -49,7 +45,7 @@ pin();
 }
 void pin(){
 final SharedPreferences sp=getSharedPreferences("al",0); final String p=sp.getString("p","");
-final EditText et=new EditText(this); et.setInputType(18); et.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4)}); et.setGravity(Gravity.CENTER); et.setHint("••••");
+final EditText et=new EditText(this); et.setInputType(18); et.setGravity(Gravity.CENTER); et.setHint("4-Digit PIN");
 new AlertDialog.Builder(this).setTitle(p.isEmpty()?"Create 4-Digit App PIN":"Enter 4-Digit App PIN").setView(et).setCancelable(false)
 .setPositiveButton("Unlock",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int x){
 String v=et.getText().toString().trim();
@@ -67,5 +63,5 @@ shutil.copy("app/build/outputs/apk/debug/app-debug.apk", "Ambitious-Learning-Pro
 subprocess.run(["git", "config", "user.name", "bot"], check=True)
 subprocess.run(["git", "config", "user.email", "bot@github.com"], check=True)
 subprocess.run(["git", "add", "Ambitious-Learning-Protected.apk"], check=True)
-subprocess.run(["git", "commit", "-m", "Release v6.4 Zero-Block Lossless Branded App"], check=True)
+subprocess.run(["git", "commit", "-m", "Release v7.3 Bracket-Free Lossless Branded App"], check=True)
 subprocess.run(["git", "push"], check=True)
