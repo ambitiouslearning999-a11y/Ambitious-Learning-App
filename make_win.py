@@ -13,27 +13,27 @@ open("win_app/package.json", "w").write(json.dumps(pkg))
 
 u = "https://ambitious-learning." + "vercel.app"
 
-main_js = f'''const {{ app, BrowserWindow, ipcMain }} = require('electron');
+main_js = '''const { app, BrowserWindow, ipcMain } = require('electron');
 const fs = require('fs'), path = require('path');
 const pinFile = path.join(app.getPath('userData'), 'pin.txt');
 
-app.whenReady().then(() => {{
-  const win = new BrowserWindow({{
+app.whenReady().then(() => {
+  const win = new BrowserWindow({
     width: 1200, height: 800, title: 'Ambitious Learning',
     icon: path.join(__dirname, 'icon.png'), autoHideMenuBar: true,
-    webPreferences: {{ nodeIntegration: true, contextIsolation: false }}
-  }});
+    webPreferences: { nodeIntegration: true, contextIsolation: false }
+  });
   win.setContentProtection(true);
   win.loadFile('splash.html');
-  ipcMain.on('check-pin', (e, p) => {{
+  ipcMain.on('check-pin', (e, p) => {
     const saved = fs.existsSync(pinFile) ? fs.readFileSync(pinFile, 'utf8') : '';
-    if (!saved) {{ fs.writeFileSync(pinFile, p); win.loadURL('{u}'); }}
-    else if (saved === p) {{ win.loadURL('{u}'); }}
-    else {{ e.reply('pin-err'); }}
-  }});
-  ipcMain.on('has-pin', (e) => {{ e.returnValue = fs.existsSync(pinFile); }});
-}});
-app.on('window-all-closed', () => app.quit());'''
+    if (!saved) { fs.writeFileSync(pinFile, p); win.loadURL('TARGET_URL'); }
+    else if (saved === p) { win.loadURL('TARGET_URL'); }
+    else { e.reply('pin-err'); }
+  });
+  ipcMain.on('has-pin', (e) => { e.returnValue = fs.existsSync(pinFile); });
+});
+app.on('window-all-closed', () => app.quit());'''.replace("TARGET_URL", u)
 open("win_app/main.js", "w").write(main_js)
 
 html = '''<!DOCTYPE html><html><body style="margin:0;background:#061038;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden">
