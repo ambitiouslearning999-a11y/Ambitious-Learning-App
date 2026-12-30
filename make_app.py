@@ -1,5 +1,9 @@
-import os, shutil, subprocess, urllib.request, zipfile
+import glob, os, shutil, subprocess, urllib.request, zipfile
 if os.path.exists("Ambitious-Learning-Protected.apk"): os.sys.exit(0)
+j17 = os.environ.get("JAVA_HOME_17_X64") or (glob.glob("/usr/lib/jvm/17") + [""])
+if j17:
+os.environ["JAVA_HOME"] = j17
+os.environ["PATH"] = os.path.join(j17, "bin") + ":" + os.environ.get("PATH", "")
 sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk"
 os.makedirs(os.path.join(sdk, "licenses"), exist_ok=True)
 open(os.path.join(sdk, "licenses", "android-sdk-license"), "w").write("\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n")
