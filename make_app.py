@@ -19,7 +19,7 @@ open("local.properties", "w").write("sdk.dir=" + sdk + "\n")
 open("gradle.properties", "w").write("android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2048m\n")
 open("settings.gradle", "w").write('rootProject.name = "AmbitiousLearning"\ninclude ":app"\n')
 open("build.gradle", "w").write('buildscript {\n  repositories { google(); mavenCentral() }\n  dependencies { classpath "com.android.tools.build:gradle:8.2.2" }\n}\nallprojects { repositories { google(); mavenCentral() } }\n')
-open("app/build.gradle", "w").write('apply plugin: "com.android.application"\nandroid {\n  namespace "com.ambitious.learning"\n  compileSdk 34\n  defaultConfig {\n    applicationId "com.ambitious.learning"\n    minSdk 23\n    targetSdk 34\n    versionCode 7\n    versionName "7.0"\n  }\n  aaptOptions { cruncherEnabled = false }\n}\n')
+open("app/build.gradle", "w").write('apply plugin: "com.android.application"\nandroid {\n  namespace "com.ambitious.learning"\n  compileSdk 34\n  defaultConfig {\n    applicationId "com.ambitious.learning"\n    minSdk 23\n    targetSdk 34\n    versionCode 8\n    versionName "8.0"\n  }\n  aaptOptions { cruncherEnabled = false }\n}\n')
 lt, gt = chr(60), chr(62)
 open("app/src/main/AndroidManifest.xml", "w").write(f'{lt}?xml version="1.0" encoding="utf-8"?{gt}{lt}manifest xmlns:android="http://schemas.android.com/apk/res/android"{gt}{lt}uses-permission android:name="android.permission.INTERNET"/{gt}{lt}uses-permission android:name="android.permission.USE_BIOMETRIC"/{gt}{lt}application android:label="Ambitious Learning" android:icon="@drawable/app_logo" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar"{gt}{lt}activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize"{gt}{lt}intent-filter{gt}{lt}action android:name="android.intent.action.MAIN"/{gt}{lt}category android:name="android.intent.category.LAUNCHER"/{gt}{lt}/intent-filter{gt}{lt}/activity{gt}{lt}/application{gt}{lt}/manifest{gt}')
 java = '''package com.ambitious.learning;
@@ -49,12 +49,12 @@ final EditText et=new EditText(this); et.setInputType(18); et.setGravity(Gravity
 new AlertDialog.Builder(this).setTitle(p.isEmpty()?"Create 4-Digit App PIN":"Enter 4-Digit App PIN").setView(et).setCancelable(false)
 .setPositiveButton("Unlock",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int x){
 String v=et.getText().toString().trim();
-if(p.isEmpty()){ if(v.length()==4){sp.edit().putString("p",v).apply();go();}else{Toast.makeText(MainActivity.this,"Enter 4 digits",0).show();pin();} }
-else{ if(v.equals(p))go(); else{Toast.makeText(MainActivity.this,"Wrong PIN",0).show();pin();} }
+if(p.isEmpty()){ if(v.length()==4){sp.edit().putString("p",v).apply();go();}else{Toast.makeText(MainActivity.this,"Enter 4 digits",Toast.LENGTH_SHORT).show();pin();} }
+else{ if(v.equals(p))go(); else{Toast.makeText(MainActivity.this,"Wrong PIN",Toast.LENGTH_SHORT).show();pin();} }
 }}).setNegativeButton("Exit",new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int x){finish();}}).show();
 }
 void go(){ ok=true; setContentView(w); }
-protected void onActivityResult(int q,int r,Intent d){ if(q==101&&r==RESULT_OK)go(); else{Toast.makeText(this,"Unlock Required",0).show();finish();} }
+protected void onActivityResult(int q,int r,Intent d){ if(q==101&&r==RESULT_OK)go(); else{Toast.makeText(this,"Unlock Required",Toast.LENGTH_SHORT).show();finish();} }
 public void onBackPressed(){ if(ok&&w.canGoBack())w.goBack(); else super.onBackPressed(); }
 }'''
 open("app/src/main/java/com/ambitious/learning/MainActivity.java", "w").write(java)
@@ -63,5 +63,5 @@ shutil.copy("app/build/outputs/apk/debug/app-debug.apk", "Ambitious-Learning-Pro
 subprocess.run(["git", "config", "user.name", "bot"], check=True)
 subprocess.run(["git", "config", "user.email", "bot@github.com"], check=True)
 subprocess.run(["git", "add", "Ambitious-Learning-Protected.apk"], check=True)
-subprocess.run(["git", "commit", "-m", "Release v7.4 Fixed Gradle Lossless Branded App"], check=True)
+subprocess.run(["git", "commit", "-m", "Release v8.0 Java-Clean Lossless Branded App"], check=True)
 subprocess.run(["git", "push"], check=True)
