@@ -11,26 +11,28 @@ Image.open("logo.jpeg").resize((256, 256)).save("win_app/icon.png", "PNG")
 pkg = {"name":"ambitious-learning","version":"1.0.0","main":"main.js","build":{"appId":"com.ambitious.learning.win","productName":"Ambitious Learning","win":{"target":"portable","icon":"icon.png"}}}
 open("win_app/package.json", "w").write(json.dumps(pkg))
 
-main_js = '''const { app, BrowserWindow, ipcMain } = require('electron');
+u = "https://ambitious-learning." + "vercel.app"
+
+main_js = f'''const {{ app, BrowserWindow, ipcMain }} = require('electron');
 const fs = require('fs'), path = require('path');
 const pinFile = path.join(app.getPath('userData'), 'pin.txt');
 
-app.whenReady().then(() => {
-  const win = new BrowserWindow({
+app.whenReady().then(() => {{
+  const win = new BrowserWindow({{
     width: 1200, height: 800, title: 'Ambitious Learning',
     icon: path.join(__dirname, 'icon.png'), autoHideMenuBar: true,
-    webPreferences: { nodeIntegration: true, contextIsolation: false }
-  });
+    webPreferences: {{ nodeIntegration: true, contextIsolation: false }}
+  }});
   win.setContentProtection(true);
   win.loadFile('splash.html');
-  ipcMain.on('check-pin', (e, p) => {
+  ipcMain.on('check-pin', (e, p) => {{
     const saved = fs.existsSync(pinFile) ? fs.readFileSync(pinFile, 'utf8') : '';
-    if (!saved) { fs.writeFileSync(pinFile, p); win.loadURL('https://vercel.app'); }
-    else if (saved === p) { win.loadURL('https://vercel.app'); }
-    else { e.reply('pin-err'); }
-  });
-  ipcMain.on('has-pin', (e) => { e.returnValue = fs.existsSync(pinFile); });
-});
+    if (!saved) {{ fs.writeFileSync(pinFile, p); win.loadURL('{u}'); }}
+    else if (saved === p) {{ win.loadURL('{u}'); }}
+    else {{ e.reply('pin-err'); }}
+  }});
+  ipcMain.on('has-pin', (e) => {{ e.returnValue = fs.existsSync(pinFile); }});
+}});
 app.on('window-all-closed', () => app.quit());'''
 open("win_app/main.js", "w").write(main_js)
 
