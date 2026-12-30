@@ -1,7 +1,5 @@
 import json, os, shutil, subprocess
 
-if os.path.exists("Ambitious-Learning-Windows.exe"): os.sys.exit(0)
-
 os.makedirs("win_app", exist_ok=True)
 shutil.copy("logo.jpeg", "win_app/logo.jpeg")
 shutil.copy("splash.jpeg", "win_app/splash.jpeg")
@@ -62,9 +60,5 @@ subprocess.run("npm install --save-dev electron electron-builder", cwd="win_app"
 subprocess.run("npx electron-builder --win portable", cwd="win_app", shell=True, check=True)
 exe = [f for f in os.listdir("win_app/dist") if f.endswith(".exe")][0]
 shutil.copy("win_app/dist/" + exe, "Ambitious-Learning-Windows.exe")
-subprocess.run(["git", "config", "user.name", "bot"], check=True)
-subprocess.run(["git", "config", "user.email", "bot@github.com"], check=True)
-subprocess.run(["git", "pull", "--rebase"], check=False)
-subprocess.run(["git", "add", "Ambitious-Learning-Windows.exe"], check=True)
-subprocess.run(["git", "commit", "-m", "Add Windows Desktop App"], check=True)
-subprocess.run(["git", "push"], check=True)
+subprocess.run("gh release delete win-v1 -y", shell=True, check=False)
+subprocess.run("gh release create win-v1 Ambitious-Learning-Windows.exe --title \"Ambitious Learning Windows App\" --notes \"Windows Desktop App\"", shell=True, check=True)
