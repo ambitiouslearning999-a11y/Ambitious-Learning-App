@@ -60,5 +60,9 @@ subprocess.run("npm install --save-dev electron electron-builder", cwd="win_app"
 subprocess.run("npx electron-builder --win portable", cwd="win_app", shell=True, check=True)
 exe = [f for f in os.listdir("win_app/dist") if f.endswith(".exe")][0]
 shutil.copy("win_app/dist/" + exe, "Ambitious-Learning-Windows.exe")
-subprocess.run("gh release delete win-v1 -y", shell=True, check=False)
-subprocess.run("gh release create win-v1 Ambitious-Learning-Windows.exe --title \"Ambitious Learning Windows App\" --notes \"Windows Desktop App\"", shell=True, check=True)
+subprocess.run(["git", "config", "user.name", "bot"], check=True)
+subprocess.run(["git", "config", "user.email", "bot@github.com"], check=True)
+subprocess.run(["git", "pull", "--rebase"], check=False)
+subprocess.run(["git", "add", "Ambitious-Learning-Windows.exe"], check=True)
+subprocess.run(["git", "commit", "-m", "Update Windows App with Ambitious Learning URL"], check=True)
+subprocess.run(["git", "push"], check=True)
