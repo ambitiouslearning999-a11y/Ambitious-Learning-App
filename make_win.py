@@ -64,7 +64,7 @@ exe = [f for f in os.listdir("win_app/dist") if f.endswith(".exe")][0]
 shutil.copy("win_app/dist/" + exe, "Ambitious-Learning-Windows.exe")
 subprocess.run(["git", "config", "user.name", "bot"], check=True)
 subprocess.run(["git", "config", "user.email", "bot@github.com"], check=True)
-subprocess.run(["git", "pull", "--rebase"], check=False)
 subprocess.run(["git", "add", "Ambitious-Learning-Windows.exe"], check=True)
 subprocess.run(["git", "commit", "-m", "Update Windows App with Ambitious Learning URL"], check=True)
+subprocess.run(["git", "pull", "--rebase", "-X", "ours"], check=True)
 subprocess.run(["git", "push"], check=True)
