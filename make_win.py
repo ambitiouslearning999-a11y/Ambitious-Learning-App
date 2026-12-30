@@ -6,7 +6,11 @@ os.makedirs("win_app", exist_ok=True)
 shutil.copy("logo.jpeg", "win_app/logo.jpeg")
 shutil.copy("splash.jpeg", "win_app/splash.jpeg")
 
-pkg = {"name":"ambitious-learning","version":"1.0.0","main":"main.js","build":{"appId":"com.ambitious.learning.win","productName":"Ambitious Learning","win":{"target":"portable","icon":"logo.jpeg"}}}
+subprocess.run("python -m pip install -q pillow", shell=True, check=False)
+from PIL import Image
+Image.open("logo.jpeg").resize((256, 256)).save("win_app/icon.png", "PNG")
+
+pkg = {"name":"ambitious-learning","version":"1.0.0","main":"main.js","build":{"appId":"com.ambitious.learning.win","productName":"Ambitious Learning","win":{"target":"portable","icon":"icon.png"}}}
 open("win_app/package.json", "w").write(json.dumps(pkg))
 
 main_js = '''const { app, BrowserWindow, ipcMain } = require('electron');
@@ -16,7 +20,7 @@ const pinFile = path.join(app.getPath('userData'), 'pin.txt');
 app.whenReady().then(() => {
   const win = new BrowserWindow({
     width: 1200, height: 800, title: 'Ambitious Learning',
-    icon: path.join(__dirname, 'logo.jpeg'), autoHideMenuBar: true,
+    icon: path.join(__dirname, 'icon.png'), autoHideMenuBar: true,
     webPreferences: { nodeIntegration: true, contextIsolation: false }
   });
   win.setContentProtection(true);
